@@ -1,0 +1,28 @@
+@model Category
+@{
+    ViewData["Title"] = "Delete Category";
+}
+
+<div class="row">
+    <div class="col-md-5 mx-auto">
+        <div class="card border-danger shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="text-danger mb-3"><i class="bi bi-exclamation-triangle"></i> Confirm Delete</h3>
+                <p>Delete category <strong>@Model.Icon @Model.Name</strong>?</p>
+
+                @if (Model.Transactions.Any())
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-info-circle"></i> This category has @Model.Transactions.Count transaction(s). You must remove or reassign them first.
+                    </div>
+                }
+
+                <form asp-action="Delete" method="post" class="d-flex justify-content-between">
+                    <input type="hidden" asp-for="Id" />
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-danger" @(Model.Transactions.Any() ? "disabled" : "")>Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

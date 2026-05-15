@@ -1,0 +1,39 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html { font-size: 15px; }
+}
+
+body {
+    background-color: #f6f8fb;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.card {
+    border-radius: 0.75rem;
+}
+
+.navbar-brand i {
+    font-size: 1.4rem;
+    vertical-align: -3px;
+}
+
+.bg-success-subtle { background-color: #d1e7dd !important; }
+.bg-danger-subtle { background-color: #f8d7da !important; }
+
+.form-label { font-weight: 500; }
+
+.btn-link.nav-link {
+    text-decoration: none;
+    color: rgba(255,255,255,.85);
+    padding: 0.5rem 1rem;
+}
+.btn-link.nav-link:hover { color: #fff; }

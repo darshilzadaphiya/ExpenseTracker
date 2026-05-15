@@ -1,0 +1,40 @@
+@model Transaction
+@{
+    ViewData["Title"] = "Transaction Details";
+    var isIncome = Model.Category?.Type == TransactionType.Income;
+}
+
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="mb-4">Transaction Details</h3>
+                <dl class="row">
+                    <dt class="col-sm-4">Date</dt>
+                    <dd class="col-sm-8">@Model.Date.ToString("yyyy-MM-dd")</dd>
+
+                    <dt class="col-sm-4">Category</dt>
+                    <dd class="col-sm-8">@Model.Category?.Icon @Model.Category?.Name</dd>
+
+                    <dt class="col-sm-4">Type</dt>
+                    <dd class="col-sm-8">@Model.Category?.Type</dd>
+
+                    <dt class="col-sm-4">Amount</dt>
+                    <dd class="col-sm-8 fw-bold @(isIncome ? "text-success" : "text-danger")">
+                        @(isIncome ? "+" : "-")@Model.Amount.ToString("N2")
+                    </dd>
+
+                    <dt class="col-sm-4">Note</dt>
+                    <dd class="col-sm-8">@(string.IsNullOrEmpty(Model.Note) ? "(none)" : Model.Note)</dd>
+                </dl>
+                <div class="d-flex justify-content-between mt-3">
+                    <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+                    <div>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary"><i class="bi bi-pencil"></i> Edit</a>
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger"><i class="bi bi-trash"></i> Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

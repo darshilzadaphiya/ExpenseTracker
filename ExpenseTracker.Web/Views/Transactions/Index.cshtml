@@ -1,0 +1,111 @@
+@model TransactionFilterViewModel
+@{
+    ViewData["Title"] = "Transactions";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Transactions</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Add Transaction
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-2">
+                <label class="form-label small">From</label>
+                <input type="date" name="FromDate" value="@(Model.FromDate?.ToString("yyyy-MM-dd"))" class="form-control form-control-sm" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small">To</label>
+                <input type="date" name="ToDate" value="@(Model.ToDate?.ToString("yyyy-MM-dd"))" class="form-control form-control-sm" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small">Type</label>
+                <select name="Type" class="form-select form-select-sm">
+                    <option value="">All</option>
+                    <option value="@((int)TransactionType.Income)" selected="@(Model.Type == TransactionType.Income)">Income</option>
+                    <option value="@((int)TransactionType.Expense)" selected="@(Model.Type == TransactionType.Expense)">Expense</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small">Category</label>
+                <select name="CategoryId" class="form-select form-select-sm" asp-items="Model.CategoryList">
+                    <option value="">All</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small">Search</label>
+                <input type="text" name="Search" value="@Model.Search" placeholder="Note or category..." class="form-control form-control-sm" />
+            </div>
+            <div class="col-md-2 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-funnel"></i> Filter</button>
+                <a asp-action="Index" class="btn btn-sm btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body py-3"><span class="text-muted small">Income</span><div class="fs-5 fw-bold text-success">@Model.TotalIncome.ToString("N2")</div></div></div></div>
+    <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body py-3"><span class="text-muted small">Expense</span><div class="fs-5 fw-bold text-danger">@Model.TotalExpense.ToString("N2")</div></div></div></div>
+    <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body py-3"><span class="text-muted small">Net</span><div class="fs-5 fw-bold @(Model.Net >= 0 ? "text-primary" : "text-danger")">@Model.Net.ToString("N2")</div></div></div></div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        @if (Model.Transactions.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Note</th>
+                            <th class="text-end">Amount</th>
+                            <th class="text-end" style="width:1%">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in Model.Transactions)
+                        {
+                            var isIncome = t.Category?.Type == TransactionType.Income;
+                            <tr>
+                                <td>@t.Date.ToString("yyyy-MM-dd")</td>
+                                <td>@t.Category?.Icon @t.Category?.Name</td>
+                                <td>
+                                    @if (isIncome)
+                                    {
+                                        <span class="badge bg-success-subtle text-success">Income</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger-subtle text-danger">Expense</span>
+                                    }
+                                </td>
+                                <td class="text-muted">@t.Note</td>
+                                <td class="text-end fw-semibold @(isIncome ? "text-success" : "text-danger")">
+                                    @(isIncome ? "+" : "-")@t.Amount.ToString("N2")
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a asp-action="Edit" asp-route-id="@t.Id" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                                    <a asp-action="Delete" asp-route-id="@t.Id" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-inbox fs-1 text-muted"></i>
+                <p class="text-muted mt-2">No transactions found. Try adjusting your filters or <a asp-action="Create">add a new one</a>.</p>
+            </div>
+        }
+    </div>
+</div>
